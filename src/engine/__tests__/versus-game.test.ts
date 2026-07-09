@@ -5,8 +5,7 @@ import { VersusGame } from '../versus-game'
 
 const config: ModeConfig = { rows: 3, cols: 3, mines: 1, grid: 'square' }
 
-const gameWithMineAtOrigin = () =>
-  new VersusGame({ config, minePositions: [{ row: 0, col: 0 }] })
+const gameWithMineAtOrigin = () => new VersusGame({ config, minePositions: [{ row: 0, col: 0 }] })
 
 describe('VersusGame scoring', () => {
   it('scores +100 × count for a number reveal and keeps the turn', () => {

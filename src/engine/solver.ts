@@ -21,11 +21,15 @@ interface Constraint {
  *  - bestguess: lowest estimated mine probability among hidden cells
  */
 export class Solver {
-  constructor(
-    private readonly grid: GridKind,
-    private readonly totalMines: number,
-    private readonly rng: Rng = Math.random,
-  ) {}
+  private readonly grid: GridKind
+  private readonly totalMines: number
+  private readonly rng: Rng
+
+  constructor(grid: GridKind, totalMines: number, rng: Rng = Math.random) {
+    this.grid = grid
+    this.totalMines = totalMines
+    this.rng = rng
+  }
 
   /** All moves from the first stage that produces any, or a lone guess. */
   nextMoves(view: CellView[][]): SolverMove[] {

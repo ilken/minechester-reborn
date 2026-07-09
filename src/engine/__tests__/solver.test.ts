@@ -16,9 +16,7 @@ describe('Solver — straightforward stage', () => {
     const solver = new Solver('square', config.mines)
     const moves = solver.nextMoves(board.view())
 
-    expect(moves).toEqual([
-      { type: 'flag', pos: { row: 0, col: 0 }, stage: 'straightforward' },
-    ])
+    expect(moves).toEqual([{ type: 'flag', pos: { row: 0, col: 0 }, stage: 'straightforward' }])
   })
 
   it('reveals all neighbours once the flags satisfy the count', () => {
