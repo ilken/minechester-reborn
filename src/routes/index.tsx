@@ -27,6 +27,7 @@ function HomePage() {
           index={0}
           to="/play/easy"
           title="Easy"
+          art="grid-flag"
           subtitle="10 × 10 · 5 mines"
           detail={`Best ${formatBestTime(stats.classic.easy.bestTimeMs)}`}
           color="bg-tile-purple"
@@ -36,6 +37,7 @@ function HomePage() {
           index={1}
           to="/play/medium"
           title="Medium"
+          art="grid-numbers"
           subtitle="12 × 12 · 20 mines"
           detail={`Best ${formatBestTime(stats.classic.medium.bestTimeMs)}`}
           color="bg-tile-cobalt"
@@ -44,6 +46,7 @@ function HomePage() {
           index={2}
           to="/play/pro"
           title="Pro"
+          art="grid-mine"
           subtitle="16 × 16 · 40 mines"
           detail={`Best ${formatBestTime(stats.classic.pro.bestTimeMs)}`}
           color="bg-tile-magenta"
@@ -55,6 +58,7 @@ function HomePage() {
           index={3}
           to="/multiplayer"
           title="Multiplayer"
+          art="controllers"
           subtitle="2 players · hot seat"
           color="bg-tile-orange"
           wide
@@ -63,6 +67,7 @@ function HomePage() {
           index={4}
           to="/challenge-ai"
           title="Challenge AI"
+          art="robot"
           subtitle="you vs the algorithm"
           detail={`Beaten ${stats.challengeAi.playerWins}×`}
           color="bg-tile-teal"
@@ -71,6 +76,7 @@ function HomePage() {
           index={5}
           to="/hexagonal"
           title="Hexagonal"
+          art="honeycomb"
           subtitle="17 × 17 · 40 mines"
           detail={`Best ${formatBestTime(stats.classic.hex.bestTimeMs)}`}
           color="bg-tile-green"
@@ -82,6 +88,7 @@ function HomePage() {
           index={6}
           to="/tutorial"
           title="Tutorial"
+          art="question"
           subtitle="learn the ropes"
           color="bg-surface-4"
         />
@@ -89,6 +96,7 @@ function HomePage() {
           index={7}
           to="/high-scores"
           title="High Scores"
+          art="trophy"
           subtitle="best times & records"
           color="bg-surface-3"
         />
@@ -96,6 +104,7 @@ function HomePage() {
           index={8}
           to="/achievements"
           title="Achievements"
+          art="medal"
           subtitle="8 to unlock"
           color="bg-surface-3"
         />
@@ -103,6 +112,7 @@ function HomePage() {
           index={9}
           to="/settings"
           title="Themes"
+          art="swatches"
           subtitle="board colourways"
           color="bg-surface-4"
         />
