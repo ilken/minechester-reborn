@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Slate-plum surfaces — modernised Metro dark */
+  --color-base: #0f0e13;
+  --color-surface-1: #141318;
+  --color-surface-2: #1a1922;
+  --color-surface-3: #221f2e;
+  --color-surface-4: #2a2639;
+
+  /* Metro tile accents */
+  --color-tile-purple: #7c3aed;
+  --color-tile-magenta: #d0286e;
+  --color-tile-teal: #0d9488;
+  --color-tile-orange: #ea7317;
+  --color-tile-cobalt: #2563eb;
+  --color-tile-green: #5a9e1f;
+  --color-accent: #a855f7;
+  --color-on-accent: #f5f3ff;
+
+  /* Text */
+  --color-on-surface: #ede9f6;
+  --color-on-surface-variant: #a49bb8;
+  --color-muted: #6c6480;
+
+  /* Outline */
+  --color-outline: #3d3752;
+  --color-outline-variant: #29253a;
+
+  /* Status */
+  --color-success: #22c55e;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+
+  /* Minefield number colours (theme-independent, tuned for dark cells) */
+  --color-count-1: #60a5fa;
+  --color-count-2: #4ade80;
+  --color-count-3: #f87171;
+  --color-count-4: #a78bfa;
+  --color-count-5: #fbbf24;
+  --color-count-6: #2dd4bf;
+  --color-count-7: #f472b6;
+  --color-count-8: #cbd5e1;
+
+  --shadow-tile: 0 6px 24px rgb(0 0 0 / 0.35);
+  --shadow-focus: 0 0 0 3px rgb(168 85 247 / 0.45);
+
+  /* Motion spec */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-decelerate: cubic-bezier(0, 0, 0.2, 1);
+  --ease-accelerate: cubic-bezier(0.4, 0, 1, 1);
+  --ease-expressive: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-fade-up: fade-up 300ms var(--ease-decelerate) both;
+  --animate-fade-in: fade-in 300ms var(--ease-decelerate) both;
+  --animate-cell-reveal: cell-reveal 150ms var(--ease-decelerate) both;
+  --animate-flag-pop: flag-pop 200ms var(--ease-expressive) both;
+  --animate-mine-shake: mine-shake 400ms var(--ease-standard) both;
+  --animate-score-float: score-float 600ms var(--ease-decelerate) both;
+  --animate-tile-enter: tile-enter 350ms var(--ease-decelerate) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes cell-reveal {
+    from {
+      transform: scale(0.8);
+      opacity: 0.4;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes flag-pop {
+    from {
+      transform: scale(0.4);
+    }
+    60% {
+      transform: scale(1.15);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes mine-shake {
+    10%,
+    90% {
+      transform: translateX(-1px);
+    }
+    20%,
+    80% {
+      transform: translateX(2px);
+    }
+    30%,
+    50%,
+    70% {
+      transform: translateX(-3px);
+    }
+    40%,
+    60% {
+      transform: translateX(3px);
+    }
+  }
+
+  @keyframes score-float {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+    30% {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+      transform: translateY(-14px);
+    }
+  }
+
+  @keyframes tile-enter {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+}
+
+/*
+ * Board colourway themes. `data-board-theme` on <html> picks the set;
+ * cells read only these variables so themes swap without re-rendering.
+ */
+:root,
+:root[data-board-theme='classic'] {
+  --cell-hidden: #6d28d9;
+  --cell-hidden-accent: #7c3aed;
+  --cell-revealed: #191621;
+  --cell-empty: #241e33;
+  --cell-mine: #dc2626;
+  --cell-flag: #facc15;
+}
+
+:root[data-board-theme='manchester'] {
+  --cell-hidden: #b45309;
+  --cell-hidden-accent: #d97706;
+  --cell-revealed: #1c1917;
+  --cell-empty: #292524;
+  --cell-mine: #dc2626;
+  --cell-flag: #fde047;
+}
+
+:root[data-board-theme='london'] {
+  --cell-hidden: #b91c1c;
+  --cell-hidden-accent: #dc2626;
+  --cell-revealed: #171c26;
+  --cell-empty: #1f2735;
+  --cell-mine: #7c3aed;
+  --cell-flag: #facc15;
+}
+
+:root[data-board-theme='cyprus'] {
+  --cell-hidden: #0e7490;
+  --cell-hidden-accent: #0891b2;
+  --cell-revealed: #16211f;
+  --cell-empty: #1e2e2b;
+  --cell-mine: #dc2626;
+  --cell-flag: #fbbf24;
+}
+
+html {
+  background-color: var(--color-base);
+  color: var(--color-on-surface);
+  font-feature-settings: 'tnum';
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
