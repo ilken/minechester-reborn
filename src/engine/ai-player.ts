@@ -9,14 +9,16 @@ export type AiDifficulty = 'easy' | 'pro'
  * best guesses. Both see only the CellView projection — no peeking.
  */
 export class AiPlayer {
+  readonly difficulty: AiDifficulty
   private readonly solver: Solver
 
   constructor(
-    readonly difficulty: AiDifficulty,
+    difficulty: AiDifficulty,
     grid: GridKind,
     totalMines: number,
     rng: Rng = Math.random,
   ) {
+    this.difficulty = difficulty
     this.solver = new Solver(grid, totalMines, rng)
   }
 

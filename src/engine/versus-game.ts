@@ -33,7 +33,11 @@ export class VersusGame {
   private deltaSeq = 0
 
   constructor(options: { config?: ModeConfig; rng?: Rng; minePositions?: GridPos[] } = {}) {
-    this.board = new Board(options.config ?? MODES.versus, options.rng ?? Math.random, options.minePositions)
+    this.board = new Board(
+      options.config ?? MODES.versus,
+      options.rng ?? Math.random,
+      options.minePositions,
+    )
   }
 
   get minesRemaining(): number {

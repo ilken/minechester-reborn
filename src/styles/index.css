@@ -152,7 +152,7 @@
  * cells read only these variables so themes swap without re-rendering.
  */
 :root,
-:root[data-board-theme='classic'] {
+[data-board-theme='classic'] {
   --cell-hidden: #6d28d9;
   --cell-hidden-accent: #7c3aed;
   --cell-revealed: #191621;
@@ -161,7 +161,7 @@
   --cell-flag: #facc15;
 }
 
-:root[data-board-theme='manchester'] {
+[data-board-theme='manchester'] {
   --cell-hidden: #b45309;
   --cell-hidden-accent: #d97706;
   --cell-revealed: #1c1917;
@@ -170,7 +170,7 @@
   --cell-flag: #fde047;
 }
 
-:root[data-board-theme='london'] {
+[data-board-theme='london'] {
   --cell-hidden: #b91c1c;
   --cell-hidden-accent: #dc2626;
   --cell-revealed: #171c26;
@@ -179,7 +179,7 @@
   --cell-flag: #facc15;
 }
 
-:root[data-board-theme='cyprus'] {
+[data-board-theme='cyprus'] {
   --cell-hidden: #0e7490;
   --cell-hidden-accent: #0891b2;
   --cell-revealed: #16211f;

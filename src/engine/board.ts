@@ -1,13 +1,5 @@
 import { neighboursOf } from './grid'
-import type {
-  Cell,
-  CellView,
-  FlagOutcome,
-  GridPos,
-  ModeConfig,
-  RevealOutcome,
-  Rng,
-} from './types'
+import type { Cell, CellView, FlagOutcome, GridPos, ModeConfig, RevealOutcome, Rng } from './types'
 
 /**
  * Pure minefield state machine: mine placement, reveal cascades (flood fill
