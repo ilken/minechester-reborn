@@ -33,7 +33,7 @@ export function useClassicGame(mode: StatsModeId) {
   const [, setTick] = useState(0)
   const bump = () => setTick((tick) => tick + 1)
 
-  const timer = useGameTimer()
+  const { elapsedMs, start: startTimer, stop: stopTimer, reset: resetTimer } = useGameTimer()
   const reducedMotion = useReducedMotion()
   const [solverRunning, setSolverRunning] = useState(false)
   const [solverLog, setSolverLog] = useState<SolverLogEntry[]>([])
@@ -43,39 +43,39 @@ export function useClassicGame(mode: StatsModeId) {
   const settle = useCallback(() => {
     if (!game.isOver || recordedRef.current) return
     recordedRef.current = true
-    const finalMs = timer.stop()
+    const finalMs = stopTimer()
     recordClassicResult(mode, game.status === 'won', finalMs, solverUsedRef.current)
     setSolverRunning(false)
-  }, [game, mode, timer])
+  }, [game, mode, stopTimer])
 
   const reveal = useCallback(
     (pos: GridPos) => {
       if (solverRunning || game.isOver) return
-      timer.start()
+      startTimer()
       game.reveal(pos)
       bump()
       settle()
     },
-    [game, settle, solverRunning, timer],
+    [game, settle, solverRunning, startTimer],
   )
 
   const toggleFlag = useCallback(
     (pos: GridPos) => {
       if (solverRunning || game.isOver) return
-      timer.start()
+      startTimer()
       game.toggleFlag(pos)
       bump()
     },
-    [game, solverRunning, timer],
+    [game, solverRunning, startTimer],
   )
 
   const startSolver = useCallback(() => {
     if (game.isOver || solverRunning) return
     solverUsedRef.current = true
-    timer.start()
+    startTimer()
     setSolverLog([{ seq: 0, text: 'Running Solver Algorithm…' }])
     setSolverRunning(true)
-  }, [game, solverRunning, timer])
+  }, [game, solverRunning, startTimer])
 
   useEffect(() => {
     if (!solverRunning || game.isOver) return
@@ -110,12 +110,12 @@ export function useClassicGame(mode: StatsModeId) {
     setSolverLog([])
     solverUsedRef.current = false
     recordedRef.current = false
-    timer.reset()
-  }, [config, timer])
+    resetTimer()
+  }, [config, resetTimer])
 
   return {
     game,
-    elapsedMs: timer.elapsedMs,
+    elapsedMs,
     reveal,
     toggleFlag,
     newGame,

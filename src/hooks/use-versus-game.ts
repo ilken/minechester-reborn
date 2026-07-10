@@ -23,7 +23,7 @@ export function useVersusGame(opponent: Opponent) {
   const [tick, setTick] = useState(0)
   const bump = () => setTick((value) => value + 1)
 
-  const timer = useGameTimer()
+  const { elapsedMs, start: startTimer, stop: stopTimer, reset: resetTimer } = useGameTimer()
   const recordedRef = useRef(false)
 
   const ai = useMemo(
@@ -37,36 +37,36 @@ export function useVersusGame(opponent: Opponent) {
   const settle = useCallback(() => {
     if (!game.finished || recordedRef.current) return
     recordedRef.current = true
-    const finalMs = timer.stop()
+    const finalMs = stopTimer()
     if (opponent === 'human') {
       recordMultiplayerGame()
     } else {
       recordChallengeAiResult(game.winner === 0, game.winner === null, finalMs)
     }
-  }, [game, opponent, timer])
+  }, [game, opponent, stopTimer])
 
   const isHumanTurn = opponent === 'human' || game.turn === 0
 
   const reveal = useCallback(
     (pos: GridPos) => {
       if (game.finished || !isHumanTurn) return
-      timer.start()
+      startTimer()
       game.reveal(pos)
       bump()
       settle()
     },
-    [game, isHumanTurn, settle, timer],
+    [game, isHumanTurn, settle, startTimer],
   )
 
   const toggleFlag = useCallback(
     (pos: GridPos) => {
       if (game.finished || !isHumanTurn) return
-      timer.start()
+      startTimer()
       game.toggleFlag(pos)
       bump()
       settle()
     },
-    [game, isHumanTurn, settle, timer],
+    [game, isHumanTurn, settle, startTimer],
   )
 
   // AI turn loop: re-armed by `tick` after every move while the AI keeps its turn.
@@ -75,24 +75,24 @@ export function useVersusGame(opponent: Opponent) {
     const timeout = window.setTimeout(() => {
       const move = ai.nextMove(game.board.view())
       if (!move) return
-      timer.start()
+      startTimer()
       if (move.type === 'reveal') game.reveal(move.pos)
       else game.toggleFlag(move.pos)
       bump()
       settle()
     }, AI_MOVE_DELAY_MS)
     return () => window.clearTimeout(timeout)
-  }, [ai, game, settle, tick, timer])
+  }, [ai, game, settle, startTimer, tick])
 
   const newGame = useCallback(() => {
     setGame(new VersusGame())
     recordedRef.current = false
-    timer.reset()
-  }, [timer])
+    resetTimer()
+  }, [resetTimer])
 
   return {
     game,
-    elapsedMs: timer.elapsedMs,
+    elapsedMs,
     isHumanTurn,
     reveal,
     toggleFlag,
