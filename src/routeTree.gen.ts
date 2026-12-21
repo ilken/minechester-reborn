@@ -9,44 +9,19 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as TutorialRouteImport } from './routes/tutorial'
-import { Route as SettingsRouteImport } from './routes/settings'
-import { Route as MultiplayerRouteImport } from './routes/multiplayer'
-import { Route as HighScoresRouteImport } from './routes/high-scores'
-import { Route as HexagonalRouteImport } from './routes/hexagonal'
-import { Route as ChallengeAiRouteImport } from './routes/challenge-ai'
-import { Route as AchievementsRouteImport } from './routes/achievements'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AchievementsRouteImport } from './routes/achievements'
+import { Route as ChallengeAiRouteImport } from './routes/challenge-ai'
+import { Route as HexagonalRouteImport } from './routes/hexagonal'
+import { Route as HighScoresRouteImport } from './routes/high-scores'
+import { Route as MultiplayerRouteImport } from './routes/multiplayer'
+import { Route as SettingsRouteImport } from './routes/settings'
+import { Route as TutorialRouteImport } from './routes/tutorial'
 import { Route as PlayModeRouteImport } from './routes/play.$mode'
 
-const TutorialRoute = TutorialRouteImport.update({
-  id: '/tutorial',
-  path: '/tutorial',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const SettingsRoute = SettingsRouteImport.update({
-  id: '/settings',
-  path: '/settings',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const MultiplayerRoute = MultiplayerRouteImport.update({
-  id: '/multiplayer',
-  path: '/multiplayer',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HighScoresRoute = HighScoresRouteImport.update({
-  id: '/high-scores',
-  path: '/high-scores',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const HexagonalRoute = HexagonalRouteImport.update({
-  id: '/hexagonal',
-  path: '/hexagonal',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ChallengeAiRoute = ChallengeAiRouteImport.update({
-  id: '/challenge-ai',
-  path: '/challenge-ai',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AchievementsRoute = AchievementsRouteImport.update({
@@ -54,9 +29,34 @@ const AchievementsRoute = AchievementsRouteImport.update({
   path: '/achievements',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const ChallengeAiRoute = ChallengeAiRouteImport.update({
+  id: '/challenge-ai',
+  path: '/challenge-ai',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HexagonalRoute = HexagonalRouteImport.update({
+  id: '/hexagonal',
+  path: '/hexagonal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HighScoresRoute = HighScoresRouteImport.update({
+  id: '/high-scores',
+  path: '/high-scores',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MultiplayerRoute = MultiplayerRouteImport.update({
+  id: '/multiplayer',
+  path: '/multiplayer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SettingsRoute = SettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TutorialRoute = TutorialRouteImport.update({
+  id: '/tutorial',
+  path: '/tutorial',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PlayModeRoute = PlayModeRouteImport.update({
@@ -149,46 +149,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/tutorial': {
-      id: '/tutorial'
-      path: '/tutorial'
-      fullPath: '/tutorial'
-      preLoaderRoute: typeof TutorialRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/settings': {
-      id: '/settings'
-      path: '/settings'
-      fullPath: '/settings'
-      preLoaderRoute: typeof SettingsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/multiplayer': {
-      id: '/multiplayer'
-      path: '/multiplayer'
-      fullPath: '/multiplayer'
-      preLoaderRoute: typeof MultiplayerRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/high-scores': {
-      id: '/high-scores'
-      path: '/high-scores'
-      fullPath: '/high-scores'
-      preLoaderRoute: typeof HighScoresRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/hexagonal': {
-      id: '/hexagonal'
-      path: '/hexagonal'
-      fullPath: '/hexagonal'
-      preLoaderRoute: typeof HexagonalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/challenge-ai': {
-      id: '/challenge-ai'
-      path: '/challenge-ai'
-      fullPath: '/challenge-ai'
-      preLoaderRoute: typeof ChallengeAiRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/achievements': {
@@ -198,11 +163,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AchievementsRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/challenge-ai': {
+      id: '/challenge-ai'
+      path: '/challenge-ai'
+      fullPath: '/challenge-ai'
+      preLoaderRoute: typeof ChallengeAiRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hexagonal': {
+      id: '/hexagonal'
+      path: '/hexagonal'
+      fullPath: '/hexagonal'
+      preLoaderRoute: typeof HexagonalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/high-scores': {
+      id: '/high-scores'
+      path: '/high-scores'
+      fullPath: '/high-scores'
+      preLoaderRoute: typeof HighScoresRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/multiplayer': {
+      id: '/multiplayer'
+      path: '/multiplayer'
+      fullPath: '/multiplayer'
+      preLoaderRoute: typeof MultiplayerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/settings': {
+      id: '/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof SettingsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tutorial': {
+      id: '/tutorial'
+      path: '/tutorial'
+      fullPath: '/tutorial'
+      preLoaderRoute: typeof TutorialRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/play/$mode': {
