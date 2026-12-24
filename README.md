@@ -3,7 +3,7 @@
 Minesweeper, made in Manchester — a 2014 Windows 8 (WinJS + jQuery) game
 reborn as a modern web app. Original: [ilken/Minechester](https://github.com/ilken/Minechester).
 
-**Live:** https://ilken.github.io/minechester-reborn/
+**Live:** https://ilken.pages.dev/minechester-reborn/
 
 ## Modes
 
